@@ -1,0 +1,11 @@
+hands.task repackages two unmodified model files distributed with the
+MediaPipe 0.10.21 Python package by Google under the Apache 2.0 license.
+See MediaPipe-LICENSE.txt. No user photographs are included.
+Source https://pypi.org/project/mediapipe/0.10.21/
+The stored ZIP entries are named as required by the Hand Landmarker runtime.
+mediapipe/modules/palm_detection/palm_detection_full.tflite -> hand_detector.tflite
+mediapipe/modules/hand_landmark/hand_landmark_full.tflite -> hand_landmarks_detector.tflite
+
+piano.bank contains isolated piano keys rendered from the included unmodified
+TimGM6mb.sf2. See TimGM6mb-COPYRIGHT.txt and GPL-2.txt. The bank can be
+rebuilt from that source with dev/build_bank.py.

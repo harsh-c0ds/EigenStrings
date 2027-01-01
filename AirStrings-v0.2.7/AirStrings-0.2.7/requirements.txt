@@ -1,0 +1,6 @@
+# AirStrings desktop for CPython x64
+numpy==2.3.5
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.32
+PySide6-Essentials==6.10.2
+pygame-ce==2.5.6
