@@ -1,3 +1,5 @@
+<img src="docs/EigenStrings.png" alt="EigenStrings logo" width="72">
+
 # EigenStrings
 
 **Draw. Tune. Pluck.**
@@ -6,15 +8,14 @@ EigenStrings is a Python desktop instrument that turns your webcam into a playab
 
 ![Chromatic strings and piano keyboard in Play mode](docs/studio.png)
 
-> **Version 0.2.7 · Windows x64**  
-> This build still displays the original name **AirStrings** in the window, launcher, screenshots and log files.
+**Version 0.2.8** · Windows x64 · Built by [harsh-c0ds](https://github.com/harsh-c0ds)
 
 ## Quick start
 
 You'll need 64-bit Windows, 64-bit Python 3.11–3.14 and an audio output. A webcam enables gesture control. You can also play with a mouse and keyboard.
 
 1. Clone the repository or download and extract the ZIP. Keep the folders together.
-2. Open the folder containing `main.py` and double-click **`Start_AirStrings.bat`**.
+2. Open the folder containing `main.py` and double-click **`Start_EigenStrings.bat`**.
 3. Stay online for the first launch. The launcher creates a local `.venv` and installs the dependencies.
 4. Allow desktop apps to access the camera if prompted. Click a string in **Play** to check your sound, then sweep your index finger across it.
 
@@ -76,7 +77,7 @@ To unlock hands-free, move away from the corner control, then hold a pinch over 
 
 Use **Ctrl+S** to save a JSON layout and **Ctrl+O** to reopen it. Saved layouts include string positions, notes and the selected scale. They open locked in Draw.
 
-After an unexpected exit, choose **Layout → Recover last layout** before creating another arrangement. The app keeps one local recovery copy of the latest nonempty Draw layout in `AirStrings-recovery.json`. Save separate files for arrangements you want to keep.
+After an unexpected exit, choose **Layout → Recover last layout** before creating another arrangement. The app keeps one local recovery copy of the latest nonempty Draw layout in `EigenStrings-recovery.json`. Save separate files for arrangements you want to keep.
 
 ## Other shortcuts
 
@@ -98,7 +99,7 @@ After an unexpected exit, choose **Layout → Recover last layout** before creat
 | Can't draw another string | Check for **EDITING**, open both hands fully, then bring the fingertips close together before pinching again. |
 | Plucks are missed | Sweep across the string between its endpoints. Try **Pluck sensitivity** around 65–75. |
 | No sound | Click the on-screen piano. Check the app volume and Windows default output, then restart after changing devices. |
-| App closes unexpectedly | Check `AirStrings-startup.log` and `AirStrings-previous.log`. Use `Safe_Mode.bat` to test the interface with camera and audio disabled. |
+| App closes unexpectedly | Check `EigenStrings-startup.log` and `EigenStrings-previous.log`. Use `Safe_Mode.bat` to test the interface with camera and audio disabled. |
 
 ## Development
 

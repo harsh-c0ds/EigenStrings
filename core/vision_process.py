@@ -54,7 +54,7 @@ class IsolatedDetector:
         self.process = ctx.Process(
             target=run_model,
             args=(name, remote, buffer),
-            name="AirStrings tracker",
+            name="EigenStrings tracker",
             daemon=True,
         )
         self.process.start()

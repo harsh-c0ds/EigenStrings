@@ -27,7 +27,7 @@ def detector(name):
 
 class Inference(threading.Thread):
     def __init__(self, preference):
-        super().__init__(daemon=True, name="AirStrings hands")
+        super().__init__(daemon=True, name="EigenStrings hands")
         self.ready = threading.Event()
         self.stopping = threading.Event()
         self.pending = None
@@ -106,7 +106,7 @@ class Inference(threading.Thread):
 
 class Camera(threading.Thread):
     def __init__(self, index, backend="Auto", tracking="OpenCV"):
-        super().__init__(daemon=True, name="AirStrings video")
+        super().__init__(daemon=True, name="EigenStrings video")
         self.index = index
         self.backend = backend
         self.stop_event = threading.Event()

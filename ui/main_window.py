@@ -58,7 +58,7 @@ class Window(QWidget):
         recovery_path=None,
     ):
         super().__init__()
-        self.setWindowTitle("AirStrings   ·   Studio 0.2.7")
+        self.setWindowTitle("EigenStrings   ·   Studio 0.2.8")
         self.setMinimumSize(900, 600)
         screen = self.screen().availableGeometry()
         width = min(1280, screen.width() - 60, int((screen.height() - 202) * 16 / 9))
@@ -123,16 +123,20 @@ class Window(QWidget):
         row = QHBoxLayout(bar)
         row.setContentsMargins(19, 0, 19, 0)
         row.setSpacing(8)
-        row.addWidget(Logo())
-        row.addWidget(caption("AirStrings", "brand"))
+        logo = Logo()
+        self.setWindowIcon(logo.icon)
+        row.addWidget(logo)
+        row.addWidget(
+            caption('Eigen<span style="color:#8ce8ef">Strings</span>', "brand")
+        )
         row.addStretch()
         self.play_btn = button(
-            "   Play   ",
+            "  Play  ",
             lambda: self.mode(False),
             tip="Sweep or pull to pluck  ·  Space",
         )
         self.draw_btn = button(
-            "   Draw   ",
+            "  Draw  ",
             lambda: self.mode(True),
             tip="Draw and lock your own layout  ·  Space",
         )
@@ -210,14 +214,27 @@ class Window(QWidget):
         row.addStretch(1)
         self.volume_label = caption("Volume  70%")
         self.volume_label.setFixedWidth(96)
-        row.addWidget(self.volume_label)
+        controls = QVBoxLayout()
+        controls.setSpacing(3)
+        volume_row = QHBoxLayout()
+        volume_row.addWidget(self.volume_label)
         slider = QSlider(Qt.Horizontal)
         slider.setFocusPolicy(Qt.NoFocus)
         slider.setRange(0, 100)
         slider.setValue(self.cfg.volume)
         slider.setFixedWidth(105)
         slider.valueChanged.connect(self.volume)
-        row.addWidget(slider)
+        volume_row.addWidget(slider)
+        controls.addLayout(volume_row)
+        self.profile = caption(
+            '<a style="color:#a7e8f4;text-decoration:none" href="https://github.com/harsh-c0ds">GitHub &nbsp;·&nbsp; harsh-c0ds ↗</a>',
+            "profile",
+        )
+        self.profile.setOpenExternalLinks(True)
+        self.profile.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
+        self.profile.setToolTip("Open github.com/harsh-c0ds")
+        controls.addWidget(self.profile)
+        row.addLayout(controls)
         return dock
 
     def volume(self, v):
@@ -515,7 +532,7 @@ class Window(QWidget):
                 self,
                 "Save layout" if writing else "Open layout",
                 path,
-                "AirStrings layout (*.json)",
+                "EigenStrings layout (*.json)",
             )
             if not target:
                 return

@@ -1,4 +1,4 @@
-"""AirStrings desktop entry point."""
+"""EigenStrings desktop entry point."""
 
 import argparse
 import os
@@ -7,7 +7,7 @@ import traceback
 
 
 def main():
-    parser = argparse.ArgumentParser(description="AirStrings 0.2.7")
+    parser = argparse.ArgumentParser(description="EigenStrings 0.2.8")
     parser.add_argument("--no-camera", action="store_true")
     parser.add_argument("--camera", type=int, default=0, metavar="INDEX")
     parser.add_argument("--silent", action="store_true")
@@ -30,7 +30,7 @@ def main():
     from ui.theme import STYLE
 
     app = QApplication(sys.argv[:1])
-    app.setApplicationName("AirStrings")
+    app.setApplicationName("EigenStrings")
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
     audio = None
@@ -54,10 +54,10 @@ def main():
         gl,
         opts.backend,
         opts.tracker,
-        recovery_path=ROOT / "AirStrings-recovery.json",
+        recovery_path=ROOT / "EigenStrings-recovery.json",
     )
     win.show()
-    print("AirStrings window opened.", flush=True)
+    print("EigenStrings window opened.", flush=True)
     return app.exec()
 
 

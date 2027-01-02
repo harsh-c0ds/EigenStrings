@@ -15,7 +15,7 @@ from instrument.note_mapper import SCALES
 
 def options(parent):
     d = QDialog(parent)
-    d.setWindowTitle("AirStrings  ·  Settings")
+    d.setWindowTitle("EigenStrings  ·  Settings")
     d.setMinimumWidth(440)
     f = QFormLayout(d)
     f.setSpacing(7)

@@ -1,15 +1,16 @@
 STYLE = """
-QWidget { background: #0c1220; color: #e9f1ff; font-family: "Segoe UI", "DejaVu Sans"; font-size: 13px; }
+QWidget { background: #0b1120; color: #e9f1ff; font-family: "Segoe UI", "DejaVu Sans"; font-size: 13px; }
 QToolTip {color: #eef4ff; background: #20293b; border: 1px solid #536078;}
-QWidget#bar { border-bottom: 1px solid #263044; }
+QWidget#bar { background: #10192c; border-bottom: 1px solid #263044; }
 QWidget#dock { border-top: 1px solid #263044; }
+QLabel#profile {font-size:12px; font-weight:600;}
 QLabel#brand { font-size: 20px; font-weight: 700; }
 QLabel#faint { color: #9daac3; font-size:12px; }
-QLabel#note { font-size: 23px; color: #91f3df; font-weight:600; }
-QPushButton, QComboBox { border: 1px solid #303a50; background: #141d2e; border-radius: 8px; padding: 8px 13px; font-weight: 600; }
+QLabel#note { font-size: 25px; color: #91f3df; font-weight:600; }
+QPushButton, QComboBox { border: 1px solid #303a50; background: #141d2e; border-radius: 8px; padding: 8px 11px; font-weight: 600; }
 QPushButton:hover, QComboBox:hover {background:#253149; border-color:#465572;}
 QPushButton:pressed {background:#303c55;}
-QPushButton:checked {background:#99f5e1; color:#0a252b; border-color:#99f5e1;}
+QPushButton:checked {background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #96f6da,stop:1 #7cd7fb); color:#0a252b; border-color:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #96f6da,stop:1 #7cd7fb);}
 QPushButton#plain {background:transparent; color:#becbe2; border-color: transparent;}
 QPushButton#plain:hover {background:#23314c; color:white;}
 QPushButton::menu-indicator {image:none;}

@@ -394,3 +394,12 @@ class Integration(unittest.TestCase):
         self.assertFalse(w.ins.building)
         w.undo()
         self.assertEqual(w.ins.strings, original)
+
+    def test_brand_and_profile(self):
+        w = self.window()
+        self.assertIn("EigenStrings", w.windowTitle())
+        self.assertFalse(w.windowIcon().isNull())
+        self.assertTrue(w.profile.openExternalLinks())
+        self.assertIn('href="https://github.com/harsh-c0ds"', w.profile.text())
+        w.mode(True)
+        self.assertTrue(w.profile.isVisible())

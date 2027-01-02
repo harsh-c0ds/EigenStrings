@@ -1,7 +1,14 @@
 import time
 
 from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QColor, QPainter
+from PySide6.QtGui import (
+    QColor,
+    QIcon,
+    QLinearGradient,
+    QPainter,
+    QPainterPath,
+    QPixmap,
+)
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
 from PySide6.QtWidgets import QWidget
 
@@ -10,17 +17,42 @@ from graphics.renderer import MINT, Renderer, face, pen
 from instrument.note_mapper import KEYS, name
 
 
+def brand_icon():
+    pix = QPixmap(256, 256)
+    pix.fill(Qt.transparent)
+    q = QPainter(pix)
+    q.setRenderHint(QPainter.Antialiasing)
+    q.scale(4, 4)
+    gradient = QLinearGradient(0, 0, 60, 64)
+    gradient.setColorAt(0, QColor("#9cffe0"))
+    gradient.setColorAt(0.55, QColor("#66e0f9"))
+    gradient.setColorAt(1, QColor("#b195ff"))
+    q.setPen(Qt.NoPen)
+    q.setBrush(gradient)
+    q.drawRoundedRect(QRectF(1, 1, 62, 62), 16, 16)
+    ink = "#091622"
+    q.setPen(pen(ink, 4.6))
+    q.drawLine(16, 16, 16, 48)
+    for y, end in [(16, 48), (32, 42), (48, 48)]:
+        path = QPainterPath()
+        path.moveTo(16, y)
+        path.cubicTo(27, y - 11, end - 12, y + 11, end, y)
+        q.drawPath(path)
+        q.setBrush(QColor(ink))
+        q.drawEllipse(QRectF(end - 1.6, y - 1.6, 3.2, 3.2))
+    q.end()
+    return QIcon(pix)
+
+
 class Logo(QWidget):
     def __init__(self):
         super().__init__()
         self.setFixedSize(38, 38)
+        self.icon = brand_icon()
 
     def paintEvent(self, e):
         q = QPainter(self)
-        q.setRenderHint(QPainter.Antialiasing)
-        for i, h in enumerate((5, 10, 15, 8, 4)):
-            q.setPen(pen([MINT, "#78efef", "#79d9ff", "#a2b3ff", "#c6a8ff"][i], 4))
-            q.drawLine(5 + i * 7, 19 - h, 5 + i * 7, 19 + h)
+        self.icon.paint(q, self.rect())
         q.end()
 
 

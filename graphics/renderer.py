@@ -90,10 +90,10 @@ def background():
     pix = QPixmap(W, H)
     pix.fill(QColor("#090f1d"))
     q = QPainter(pix)
-    halo(q, 210 + 320j, 620, "#116a8a", 0.32)
-    halo(q, 1080 + 360j, 700, "#5e3a9c", 0.34)
-    for x in range(0, W, 32):
-        for y in range(0, H, 32):
+    halo(q, 210 + 320j, 620, "#086d83", 0.40)
+    halo(q, 1080 + 360j, 700, "#5939ab", 0.43)
+    for x in range(16, W, 40):
+        for y in range(16, H, 40):
             q.fillRect(x, y, 2, 2, tint("#a6bbe1", 0.11))
     q.end()
     return pix

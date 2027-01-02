@@ -5,7 +5,7 @@ set "PYTHONUTF8=1"
 set "PYTHONNOUSERSITE=1"
 set "PYTHONPATH="
 set "PYTHONHOME="
-echo AirStrings 0.2.7 - Checking Windows Python...
+echo EigenStrings 0.2.8 - Checking Windows Python...
 if not exist "launch.py" goto missing
 if not exist "assets\piano.bank" goto missing
 set "runner="
@@ -33,11 +33,11 @@ pause
 exit /b 1
 
 :missing
-echo Please extract the entire ZIP into a folder first, then open Start_AirStrings.bat.
+echo Please extract the entire ZIP into a folder first, then open Start_EigenStrings.bat.
 pause
 exit /b 1
 
 :failed
-echo Launch stopped. Check the message above or AirStrings-startup.log in this folder.
+echo Launch stopped. Check the message above or EigenStrings-startup.log in this folder.
 pause
 exit /b 1

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 ENV = ROOT / ".venv"
 PY = ENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 REQUIREMENTS = ROOT / "requirements.txt"
-MARK = ENV / "airstrings-installed.txt"
+MARK = ENV / "eigenstrings-installed.txt"
 
 
 def execute(command, log):
@@ -42,7 +42,7 @@ def launch(log, args):
         print(msg, flush=True)
         print(msg, file=log, flush=True)
 
-    say(f"AirStrings 0.2.7 | {sys.platform} | Python {sys.version.split()[0]}")
+    say(f"EigenStrings 0.2.8 | {sys.platform} | Python {sys.version.split()[0]}")
     if not PY.is_file():
         say("Creating a private environment...")
         execute([sys.executable, "-m", "venv", str(ENV)], log)
@@ -77,10 +77,10 @@ def launch(log, args):
 
 def main():
     os.environ["PYTHONIOENCODING"] = "utf-8"
-    path = ROOT / "AirStrings-startup.log"
+    path = ROOT / "EigenStrings-startup.log"
     if path.exists():
         try:
-            path.replace(ROOT / "AirStrings-previous.log")
+            path.replace(ROOT / "EigenStrings-previous.log")
         except OSError:
             pass
     with path.open("w", encoding="utf-8") as log:
@@ -88,7 +88,7 @@ def main():
             return launch(log, sys.argv[1:])
         except Exception as error:
             traceback.print_exc(file=log)
-            print("AirStrings could not start.", error)
+            print("EigenStrings could not start.", error)
             print(
                 "If installation succeeded, try Safe_Mode.bat to isolate the camera and audio."
             )

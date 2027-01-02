@@ -90,7 +90,7 @@ class Output:
         self.proc = ctx.Process(
             target=mix,
             args=(self.commands, write, self.finished, self.heartbeat),
-            name="AirStrings piano",
+            name="EigenStrings piano",
             daemon=True,
         )
         self.glide = RemoteGlide(self)

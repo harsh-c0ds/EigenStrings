@@ -6,4 +6,4 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
-AirStrings-recovery.json
+EigenStrings-recovery.json
